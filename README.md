@@ -1,4 +1,4 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<!-- <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
@@ -55,4 +55,187 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT). -->
+
+
+# Todo App Backend API
+
+A secure RESTful Todo List API built with Laravel and MySQL. The application provides user authentication using Laravel Sanctum and allows authenticated users to manage their personal tasks.
+
+## Overview
+
+This project was developed with a backend-first approach, focusing on API design, authentication, authorization, database relationships, and secure task management.
+
+A separate frontend client built with jQuery consumes the API endpoints.
+
+## Features
+
+### Authentication
+
+* User Registration
+* User Login
+* Laravel Sanctum Token Authentication
+* Protected API Routes
+
+### Task Management
+
+* Create Tasks
+* View Personal Tasks
+* View Single Task
+* Update Tasks
+* Delete Tasks
+* Toggle Task Completion Status
+
+### Security
+
+* Password Hashing
+* Token-Based Authentication
+* Route Protection with Sanctum Middleware
+* User-Specific Task Ownership
+* Authorization Checks to Prevent Access to Other Users' Tasks
+
+## Tech Stack
+
+### Backend
+
+* PHP 8+
+* Laravel
+* Laravel Sanctum
+* MySQL
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+* jQuery
+
+## Database Structure
+
+### Users Table
+
+| Column            |
+| ----------------- |
+| id                |
+| name              |
+| email             |
+| password          |
+| email_verified_at |
+| remember_token    |
+| timestamps        |
+
+### Tasks Table
+
+| Column       |
+| ------------ |
+| id           |
+| user_id      |
+| title        |
+| description  |
+| is_completed |
+| timestamps   |
+
+## Relationships
+
+User has many Tasks
+
+Task belongs to User
+
+This relationship ensures that authenticated users can only access and manage their own tasks.
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint      | Description         |
+| ------ | ------------- | ------------------- |
+| POST   | /api/register | Register a new user |
+| POST   | /api/login    | Login user          |
+
+### Tasks (Protected)
+
+| Method | Endpoint               | Description                                   |
+| ------ | ---------------------- | --------------------------------------------- |
+| GET    | /api/tasks             | Get all tasks belonging to authenticated user |
+| POST   | /api/tasks             | Create task                                   |
+| GET    | /api/tasks/{id}        | Get single task                               |
+| PUT    | /api/tasks/{id}        | Update task                                   |
+| DELETE | /api/tasks/{id}        | Delete task                                   |
+| PATCH  | /api/tasks/{id}/toggle | Toggle task completion status                 |
+
+## Authentication Example
+
+Include the generated Sanctum token in the Authorization header:
+
+Authorization: Bearer YOUR_TOKEN
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/kaalorado/todo-backend.git
+cd todo-backend
+```
+
+### Install Dependencies
+
+```bash
+composer install
+```
+
+### Create Environment File
+
+```bash
+cp .env.example .env
+```
+
+### Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### Configure Database
+
+Update the database credentials in your .env file.
+
+### Run Migrations
+
+```bash
+php artisan migrate
+```
+
+### Start Development Server
+
+```bash
+php artisan serve
+```
+
+## Sample JSON Response
+
+```json
+{
+  "status": "success",
+  "message": "Task created successfully",
+  "data": {
+    "id": 1,
+    "title": "Learn Laravel Sanctum",
+    "description": "Implement authentication",
+    "is_completed": false
+  }
+}
+```
+
+## Future Improvements
+
+* Form Request Validation
+* API Versioning
+* Automated Testing
+* Email Verification
+
+## Author
+
+Aderibole Bolade Ayodeji
+
+Backend Developer focused on building secure and scalable RESTful APIs using Laravel and MySQL.
